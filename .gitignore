@@ -1,3 +1,9 @@
 # Виртуальное окружение
 venv/
 env/
+
+# Excel files (результаты парсинга)
+*.xlsx
+*.xls
+
+parser_silenium.py
