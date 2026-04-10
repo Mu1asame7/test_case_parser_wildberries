@@ -193,6 +193,14 @@ def parse_product(item: Dict) -> Dict:
     return product
 
 
+def extract_country(chars_json):
+    try:
+        chars = json.loads(chars_json)
+        return chars.get("Страна производства", "")
+    except:
+        return ""
+
+
 def main():
 
     # Шаг 1: Поиск товаров
@@ -216,7 +224,16 @@ def main():
     df_full.to_excel("catalog.xlsx", index=False)
 
     # Шаг 4: Фильтрация по ТЗ
-    df_filtered = df_full[(df_full["Рейтинг"] >= 4.5) & (df_full["Цена"] <= 10000)]
+    df_full["Страна производства"] = df_full[
+        "Все характеристики с сохранением их структуры"
+    ].apply(extract_country)
+
+    df_filtered = df_full[
+        (df_full["Рейтинг"] >= 4.5)
+        & (df_full["Цена"] <= 10000)
+        & (df_full["Страна производства"] == "Россия")
+    ]
+
     df_filtered.to_excel("catalog_filtered.xlsx", index=False)
 
 
